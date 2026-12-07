@@ -334,7 +334,7 @@ const getDoc = ({ field, refDescription, description }) => {
 	if (!field.$ref && !refDescription) {
 		return description;
 	}
-	return refDescription;
+	return refDescription || description || getUdtItem(getTypeFromReference(field))?.originalSchema?.description;
 };
 
 const getDefaultValue = (field, udt, typeSchema) => {
