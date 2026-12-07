@@ -224,6 +224,7 @@ const convertCollectionReferences = (entities, options) => {
 					subject,
 					path,
 					version: getConfluentSchemaVersion(definition.confluentVersion),
+					description: definition.description,
 				},
 			];
 
@@ -244,7 +245,7 @@ const convertCollectionReferences = (entities, options) => {
 					[reference.name]: {
 						isCollectionReference: true,
 						schema: {},
-						originalSchema: {},
+						originalSchema: { description: reference.description },
 					},
 				}),
 				{},
@@ -260,7 +261,7 @@ const convertCollectionReferences = (entities, options) => {
 						...reference,
 						name: [reference.namespace, reference.name].filter(Boolean).join('.'),
 					},
-					['path', 'namespace'],
+					['path', 'namespace', 'description'],
 				),
 			),
 		};
