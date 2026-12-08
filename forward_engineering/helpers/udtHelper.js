@@ -224,7 +224,6 @@ const convertCollectionReferences = (entities, options) => {
 					subject,
 					path,
 					version: getConfluentSchemaVersion(definition.confluentVersion),
-					description: definition.description,
 				},
 			];
 
@@ -233,6 +232,7 @@ const convertCollectionReferences = (entities, options) => {
 				$ref: `#/definitions/${definitionName}`,
 				namespace: field.namespace || field.parentBucketName || namespace,
 				default: field.nullable ? null : field.default,
+				description: field.description || definition.description,
 			};
 		});
 
@@ -245,7 +245,7 @@ const convertCollectionReferences = (entities, options) => {
 					[reference.name]: {
 						isCollectionReference: true,
 						schema: {},
-						originalSchema: { description: reference.description },
+						originalSchema: {},
 					},
 				}),
 				{},
@@ -261,7 +261,7 @@ const convertCollectionReferences = (entities, options) => {
 						...reference,
 						name: [reference.namespace, reference.name].filter(Boolean).join('.'),
 					},
-					['path', 'namespace', 'description'],
+					['path', 'namespace'],
 				),
 			),
 		};

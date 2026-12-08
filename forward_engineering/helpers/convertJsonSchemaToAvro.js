@@ -331,9 +331,6 @@ const getDoc = ({ field, refDescription, description }) => {
 	if (field.choice) {
 		return description;
 	}
-	if (!field.$ref && !refDescription) {
-		return description;
-	}
 	return refDescription || description || getUdtItem(getTypeFromReference(field))?.originalSchema?.description;
 };
 
