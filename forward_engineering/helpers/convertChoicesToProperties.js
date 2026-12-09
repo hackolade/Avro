@@ -1,6 +1,7 @@
 const _ = require('lodash');
 const { filterMultipleTypes, prepareName, getDefaultName, convertName } = require('./generalHelper');
 const getTypeFromReference = require('./getTypeFromReference');
+const { getReferencedDefinitionDescription } = require('./udtHelper');
 const { AVRO_TYPES } = require('../../shared/constants');
 const { getFieldCustomProperties } = require('../../shared/customProperties');
 
@@ -62,7 +63,10 @@ const convertChoiceToProperties = (schema, choice) => {
 
 	const fieldWithDescription = allSubSchemaFields.findLast(field => field.description || field.refDescription);
 	const choiceDescription =
-		choiceMeta.description || fieldWithDescription?.description || fieldWithDescription?.refDescription;
+		choiceMeta.description ||
+		fieldWithDescription?.description ||
+		fieldWithDescription?.refDescription ||
+		allSubSchemaFields.map(getReferencedDefinitionDescription).findLast(Boolean);
 
 	const multipleFieldsHash = allSubSchemaFields.reduce((multipleFieldsHash, field, index) => {
 		const multipleField = multipleFieldsHash[choiceName] || {

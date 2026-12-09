@@ -1,6 +1,11 @@
 const _ = require('lodash');
 const { filterAttributes, isNamedType } = require('../../shared/typeHelper');
-const { getUdtItem, convertSchemaToReference, addDefinitions } = require('./udtHelper');
+const {
+	getUdtItem,
+	getReferencedDefinitionDescription,
+	convertSchemaToReference,
+	addDefinitions,
+} = require('./udtHelper');
 const {
 	reorderAttributes,
 	filterMultipleTypes,
@@ -331,10 +336,7 @@ const getDoc = ({ field, refDescription, description }) => {
 	if (field.choice) {
 		return description;
 	}
-	if (!field.$ref && !refDescription) {
-		return description;
-	}
-	return refDescription;
+	return refDescription || description || getReferencedDefinitionDescription(field);
 };
 
 const getDefaultValue = (field, udt, typeSchema) => {
