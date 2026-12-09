@@ -6,6 +6,7 @@ const { reorderAttributes, simplifySchema, getExternalDefinitionBucketName } = r
 const mapAvroSchema = require('./mapAvroSchema');
 const { getConfluentSubjectName } = require('./formatAvroSchemaByType');
 const { prepareName } = require('./generalHelper');
+const getTypeFromReference = require('./getTypeFromReference');
 
 let udt = {};
 
@@ -18,6 +19,9 @@ const getUdtItem = type => {
 
 	return _.clone(udt[definitionName]);
 };
+
+const getReferencedDefinitionDescription = field =>
+	getUdtItem(getTypeFromReference(field))?.originalSchema?.description;
 
 const resolveUdt = avroSchema => {
 	return mapAvroSchema(avroSchema, resolveSchemaUdt);
@@ -378,6 +382,7 @@ module.exports = {
 	resolveUdt,
 	resolveSchemaUdt,
 	getUdtItem,
+	getReferencedDefinitionDescription,
 	addDefinitions,
 	clearDefinitions,
 	convertSchemaToReference,
